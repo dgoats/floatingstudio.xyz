@@ -43,7 +43,7 @@
     var time = (now - start) / 1000 * 0.35 + 23;
     var drift = (now - start) / 1000 * 4; // slow current to the left
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#1b56a3';
+    ctx.fillStyle = '#0a2f7a';
     ctx.beginPath();
     var maxR = CELL * 0.5;
     var rh = CELL * 0.866;
