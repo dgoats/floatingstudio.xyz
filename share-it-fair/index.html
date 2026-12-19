@@ -48,7 +48,7 @@ h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance;le
 .masthead h1 span{color:var(--carbon)}
 .no{font-family:var(--f-num);color:var(--carbon);font-size:1rem;text-align:right;line-height:1.3}
 .no .when{font-size:.82rem;color:var(--ink-soft);white-space:nowrap}
-.front .masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;padding-right:30px}
+.front .masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .front .masthead h1{min-width:0;font-size:clamp(1.5rem,6.8vw,3.6rem);align-self:end}
 @media (max-width:520px){.front .no{font-size:.72rem;line-height:1.35}.no .when{font-size:.68rem}.no .when span{display:block}.no .when .dot{display:none}}
 
@@ -113,13 +113,19 @@ h2{font-size:1.5rem}
 .shareimg{display:grid;gap:8px;justify-items:start}
 .shareimg img{width:100%;max-width:420px;border:1.5px solid var(--ink);-webkit-touch-callout:default}
 
-/* page curl */
+/* flip buttons */
+.mright{display:flex;align-items:center;gap:10px}
+.gear{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper-2);color:var(--ink);display:grid;place-items:center;flex:none;padding:0}
+.gear svg{width:22px;height:22px}
+@media (max-width:520px){.mright{gap:6px}.gear{width:34px;height:34px}.gear svg{width:18px;height:18px}}
+@media (prefers-reduced-motion: no-preference){.gear svg{transition:transform .4s}.gear:active svg{transform:rotate(180deg)}}
+
+/* page curl (unused) */
 .curl{--c:42px;position:absolute;top:-1.5px;right:-1.5px;width:var(--c);height:var(--c);border:0;padding:0;z-index:3;touch-action:none;
   background:linear-gradient(to bottom left,var(--ground) 50%,transparent 50%)}
 .curl span{position:absolute;inset:0;filter:drop-shadow(-2px 3px 3px rgba(20,40,120,.28));pointer-events:none}
 .curl span::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,0 100%,100% 100%);
   background:linear-gradient(to top right,var(--carbon-soft) 0%,#fff 65%,#eef2fc 100%)}
-.back .masthead{padding-left:30px}
 .back .curl{right:auto;left:-1.5px;background:linear-gradient(to bottom right,var(--ground) 50%,transparent 50%)}
 .back .curl span{filter:drop-shadow(2px 3px 3px rgba(20,40,120,.28))}
 .back .curl span::before{clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(to top left,var(--carbon-soft) 0%,#fff 65%,#eef2fc 100%)}
@@ -157,10 +163,9 @@ h2{font-size:1.5rem}
 
   <!-- FRONT -->
   <section class="face front" id="front" aria-label="Guest check">
-    <button class="curl" id="toBack" aria-label="Turn the corner over to see the house rules"><span></span></button>
     <div class="masthead">
       <h1>Share It <span>Fair</span></h1>
-      <div class="no">GUEST CHECK<br>Nº <span id="checkno">0417</span><br><time id="stamptime" class="when"></time></div>
+      <div class="mright"><div class="no">GUEST CHECK<br>Nº <span id="checkno">0417</span><br><time id="stamptime" class="when"></time></div><button class="gear" id="toBack" aria-label="Flip the check over to the house rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 13a9 9 0 0 1-15.4 5.4L3 16"/><path d="M3 21v-5h5"/></svg></button></div>
     </div>
 
     <div style="display:grid;gap:18px">
@@ -227,8 +232,7 @@ h2{font-size:1.5rem}
 
   <!-- BACK -->
   <section class="face back" id="backface" aria-label="House rules" inert>
-    <button class="curl" id="toFront" aria-label="Turn the corner to go back to the check"><span></span></button>
-    <div class="masthead"><h1>House Rules</h1></div>
+    <div class="masthead"><h1>House Rules</h1><button class="gear" id="toFront" aria-label="Flip back to the check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 13a9 9 0 0 1-15.4 5.4L3 16"/><path d="M3 21v-5h5"/></svg></button></div>
     <h3 class="rulehead">What counts the most</h3>
     <div class="rules" id="rules"></div>
     <h3 class="rulehead">How steep the split is</h3>
