@@ -27,6 +27,8 @@ html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
 img{max-width:100%}
 html{background:#96e6cd}
+html.bg2{background:#fdfdf8}html.bg2 body{background:#fdfdf8 url(bg2.svg) repeat;background-size:360px 360px}
+html.bg3{background:#47474b}html.bg3 body{background:#47474b url(bg3.svg) repeat;background-size:480px 480px}
 body{margin:0;background:#96e6cd url(bg.svg) repeat;background-size:360px 360px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
@@ -160,6 +162,7 @@ h2{font-size:1.5rem}
 .about{border-top:3px double var(--ink);padding-top:14px;display:grid;gap:8px}
 .about p{margin:0;max-width:65ch;font-size:.9rem}
 </style>
+<script>(function(){var n=Math.floor(Math.random()*3)+1;if(n>1)document.documentElement.classList.add('bg'+n)})()</script>
 </head>
 <body>
 
