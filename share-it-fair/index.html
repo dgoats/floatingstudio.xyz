@@ -53,6 +53,7 @@ h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance;le
 @media (max-width:520px){.front .no{font-size:.72rem;line-height:1.35}.no .when{font-size:.68rem}.no .when span{display:block}.no .when .dot{display:none}}
 
 .lede{max-width:62ch;margin:0;color:var(--ink-soft)}
+.fliplink{background:none;border:0;padding:0;font:inherit;color:var(--carbon);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink-soft)}
 .field{display:grid;gap:6px;min-width:0}
 input[type=text],input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper-2);border:1.5px solid var(--ink);border-radius:2px;padding:7px 9px;width:100%;min-width:0;box-sizing:border-box}
@@ -176,7 +177,7 @@ h2{font-size:1.5rem}
 
     <div class="gz">
     <div style="display:grid;gap:18px">
-      <p class="lede">An even split flattens the fact that we don’t all start from the same place. Set your baseline rules as a group and come to a more equitable way to share with your friends.</p>
+      <p class="lede">An even split flattens the fact that we don’t all start from the same place. <button class="fliplink" type="button">Flip the check</button> to set your baseline rules as a group and come to a more equitable way to share with your friends.</p>
       <div class="s1grid">
         <div style="display:grid;gap:18px;min-width:0">
           <div class="field"><span class="label">Receipt</span>
@@ -566,7 +567,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.tip!==undefined){S.tip=+b.dataset.tip;$('tip').value=S.tip;renderTally();renderSplit()}
   else if(b.dataset.del!==undefined){S.people.splice(+b.dataset.del,1);renderTickets();renderSplit()}
   else if(b.dataset.step){const p=S.people[+b.dataset.i];p.dep=Math.max(0,Math.min(6,p.dep+ +b.dataset.step));$('dep-'+b.dataset.i).textContent=FACTORS.find(f=>f.key==="dep").fmt(p.dep);renderSplit()}
-  else if(b.id==='toBack')flip(true);
+  else if(b.id==='toBack'||b.classList.contains('fliplink'))flip(true);
   else if(b.id==='toFront')flip(false);
   else if(b.id==='defaults'){Object.assign(S,structuredClone(DEFAULT_RULES));renderRules();renderSplit()}
   else if(b.id==='add'){S.people.push({name:'Friend '+(S.people.length+1),income:2,gen:1,dep:0,debt:2,house:2,ate:2});renderTickets();renderSplit();
