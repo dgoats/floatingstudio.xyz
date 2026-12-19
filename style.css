@@ -15,22 +15,36 @@ body {
   display: flex;
   justify-content: center;
 }
-main {
+#water {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  max-width: 34rem;
-  padding: 18vh 1.5rem 4rem;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
+main {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 2rem);
+  max-width: 34rem;
+  margin: 14vh 0 10vh;
+  padding: 2.75rem 2.25rem 2rem;
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(22,22,26,.06), 0 18px 40px -18px rgba(22,40,70,.35);
+  animation: bob 9s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translate(0, 0) rotate(-0.25deg); }
+  50% { transform: translate(0, -7px) rotate(0.25deg); }
+}
+@media (prefers-reduced-motion: reduce) { main { animation: none; } }
+@media (max-width: 30rem) { main { margin-top: 8vh; padding: 2rem 1.4rem 1.5rem; } }
 h1 {
   font: 400 clamp(2.8rem, 11vw, 4.2rem)/1 'Instrument Serif', Georgia, serif;
   letter-spacing: -0.01em;
   margin: 0 0 1.25rem;
 }
-h1 span { display: inline-block; animation: float 7s ease-in-out infinite; }
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-@media (prefers-reduced-motion: reduce) { h1 span { animation: none; } }
 h2 {
   font: 500 0.75rem/1 'Inter Tight', system-ui, sans-serif;
   letter-spacing: 0.12em;
@@ -50,7 +64,7 @@ li span { display: block; color: var(--mute); font-size: 0.95rem; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 footer {
-  margin-top: 4rem;
+  margin-top: 3rem;
   font-size: 0.85rem;
   color: var(--mute);
 }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Floating Studio</title>
 <meta name="description" content="Floating Studio is Dylan Gauthier's studio for art and software, home of Last Rites and Share It Fair.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f2ec">
 <link rel="canonical" href="https://floatingstudio.xyz/">
@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="water" aria-hidden="true"></canvas>
 <main>
-  <h1><span>Floating Studio</span></h1>
+  <h1>Floating Studio</h1>
   <p class="lede">A small studio for art and software, run by Dylan Gauthier.</p>
 
   <h2>Projects</h2>
@@ -36,5 +37,6 @@
 
   <footer>&copy; 2026 Floating Studio</footer>
 </main>
+<script src="water.js" defer></script>
 </body>
 </html>

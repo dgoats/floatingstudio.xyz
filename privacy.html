@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy · Floating Studio</title>
 <meta name="description" content="Privacy policy for Share It Fair and Last Rites by Floating Studio.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f4f2ec">
 <link rel="canonical" href="https://floatingstudio.xyz/privacy.html">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="water" aria-hidden="true"></canvas>
 <main>
   <h1><a href="./" class="home">Floating Studio</a></h1>
   <p class="lede">Privacy policy. Last updated December 19, 2026.</p>
@@ -27,12 +28,13 @@
   <p>What you enter on <a href="https://lastrites.xyz/">lastrites.xyz</a> stays in your browser. If you choose to place an urn in the public gallery, only the urn's design and the date are stored, with a random key that lets your browser remove it later. Nothing that identifies you is stored.</p>
 
   <h2>This site</h2>
-  <p>floatingstudio.xyz uses no cookies, scripts or third-party services. It is hosted on GitHub Pages, which may keep standard server logs.</p>
+  <p>floatingstudio.xyz uses no cookies, tracking or third-party services. Its only script draws the water. It is hosted on GitHub Pages, which may keep standard server logs.</p>
 
   <h2>Contact</h2>
   <p>Questions: <a href="mailto:hello@floatingstudio.xyz">hello@floatingstudio.xyz</a></p>
 
   <footer>&copy; 2026 Floating Studio</footer>
 </main>
+<script src="water.js" defer></script>
 </body>
 </html>
