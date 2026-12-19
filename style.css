@@ -27,7 +27,7 @@ main {
   position: relative;
   z-index: 1;
   width: calc(100% - 2rem);
-  max-width: 34rem;
+  max-width: 38rem;
   margin: 14vh 0 10vh;
   padding: 2.75rem 2.25rem 2rem;
   background: var(--paper);
