@@ -9,7 +9,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--paper);
+  background: #cfe0f2;
   color: var(--ink);
   font: 400 17px/1.55 'Inter Tight', system-ui, -apple-system, sans-serif;
   display: flex;
