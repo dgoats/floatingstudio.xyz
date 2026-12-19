@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-/* Layout: one diner guest check. The front is the check, the table and the split; turn the corner to see the house rules printed on the back. */
+/* Layout: one diner guest check. The front is the check, the table and the split; turn the corner to see the table rules printed on the back. */
 :root{
   --paper:#ffffff; --paper-2:#ffffff; --back:#f7f9fe; --ink:#1a3c9c; --ink-soft:#5770b3;
   --rule:#dfe7f8; --carbon:#2353d6; --carbon-soft:#dce5fb; --pencil:#1c3f9e;
@@ -155,7 +155,7 @@ h2{font-size:1.5rem}
 .rinfo .btn{justify-self:start;padding:6px 12px;font-size:.85rem}
 
 /* back */
-.back .masthead h1{font-size:clamp(1.8rem,6vw,2.6rem);color:var(--ink-soft)}
+.back .masthead h1{font-family:"Pacifico",var(--f-display);font-size:clamp(1.9rem,8.5vw,3.8rem);line-height:1.25;letter-spacing:0;color:var(--ink)}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 26px}
 .rulehead{font-family:var(--f-display);font-size:1.1rem;margin:0;font-weight:400}
 .about{border-top:3px double var(--ink);padding-top:14px;display:grid;gap:8px}
@@ -172,7 +172,7 @@ h2{font-size:1.5rem}
   <section class="face front" id="front" aria-label="Guest check">
     <div class="masthead">
       <h1>Share It <span>Fair</span></h1>
-      <div class="mright"><div class="no">GUEST CHECK<br>Nº <span id="checkno">0417</span><br><time id="stamptime" class="when"></time></div><button class="gear" id="toBack" aria-label="Flip the check over to the house rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 13a9 9 0 0 1-15.4 5.4L3 16"/><path d="M3 21v-5h5"/></svg></button></div>
+      <div class="mright"><div class="no">GUEST CHECK<br>Nº <span id="checkno">0417</span><br><time id="stamptime" class="when"></time></div><button class="gear" id="toBack" aria-label="Flip the check over to the table rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 13a9 9 0 0 1-15.4 5.4L3 16"/><path d="M3 21v-5h5"/></svg></button></div>
     </div>
 
     <div class="gz">
@@ -241,8 +241,8 @@ h2{font-size:1.5rem}
   </section>
 
   <!-- BACK -->
-  <section class="face back" id="backface" aria-label="House rules" inert>
-    <div class="masthead"><h1>House Rules</h1><button class="gear" id="toFront" aria-label="Flip back to the check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 13a9 9 0 0 1-15.4 5.4L3 16"/><path d="M3 21v-5h5"/></svg></button></div>
+  <section class="face back" id="backface" aria-label="Table rules" inert>
+    <div class="masthead"><h1>Table <span>Rules</span></h1><button class="gear" id="toFront" aria-label="Flip back to the check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15.4-5.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 13a9 9 0 0 1-15.4 5.4L3 16"/><path d="M3 21v-5h5"/></svg></button></div>
     <h3 class="rulehead">What counts the most</h3>
     <div class="rules" id="rules"></div>
     <h3 class="rulehead">How steep the split is</h3>
