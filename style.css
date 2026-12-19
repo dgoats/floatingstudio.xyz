@@ -1,0 +1,57 @@
+:root {
+  --paper: #f4f2ec;
+  --ink: #16161a;
+  --mute: #6b6a66;
+  --rule: #d9d6cd;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.55 'Inter Tight', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+main {
+  width: 100%;
+  max-width: 34rem;
+  padding: 18vh 1.5rem 4rem;
+}
+h1 {
+  font: 400 clamp(2.8rem, 11vw, 4.2rem)/1 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem;
+}
+h1 span { display: inline-block; animation: float 7s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) { h1 span { animation: none; } }
+h2 {
+  font: 500 0.75rem/1 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 3rem 0 0.75rem;
+}
+p { margin: 0 0 1rem; }
+.lede { color: var(--mute); }
+ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+li { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+li strong {
+  display: block;
+  font: 400 1.6rem/1.15 'Instrument Serif', Georgia, serif;
+}
+li span { display: block; color: var(--mute); font-size: 0.95rem; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+footer {
+  margin-top: 4rem;
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+.home { text-decoration: none; }

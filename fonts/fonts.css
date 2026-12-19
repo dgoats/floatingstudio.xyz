@@ -1,0 +1,64 @@
+/* instrument-serif-latin-400-normal */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(instrument-serif-latin-400-normal.woff2) format("woff2");
+}
+/* instrument-serif-latin-ext-400-normal */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(instrument-serif-latin-ext-400-normal.woff2) format("woff2");
+}
+/* instrument-serif-latin-400-italic */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(instrument-serif-latin-400-italic.woff2) format("woff2");
+}
+/* instrument-serif-latin-ext-400-italic */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(instrument-serif-latin-ext-400-italic.woff2) format("woff2");
+}
+/* inter-tight-latin-400-normal */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(inter-tight-latin-400-normal.woff2) format("woff2");
+}
+/* inter-tight-latin-ext-400-normal */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(inter-tight-latin-ext-400-normal.woff2) format("woff2");
+}
+/* inter-tight-latin-500-normal */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(inter-tight-latin-500-normal.woff2) format("woff2");
+}
+/* inter-tight-latin-ext-500-normal */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(inter-tight-latin-ext-500-normal.woff2) format("woff2");
+}
