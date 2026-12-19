@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<title>Share It Fair</title>
+<meta name="description" content="Share It Fair: a bill splitter where the people with more cover more. By A Floating Studio, LLC. Nothing you enter leaves your device.">
+<link rel="canonical" href="https://floatingstudio.xyz/share-it-fair/">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: one diner guest check. The front is the check, the table and the split; turn the corner to see the house rules printed on the back. */
+:root{
+  --paper:#ffffff; --paper-2:#ffffff; --back:#f7f9fe; --ink:#1a3c9c; --ink-soft:#5770b3;
+  --rule:#dfe7f8; --carbon:#2353d6; --carbon-soft:#dce5fb; --pencil:#1c3f9e;
+  --ground:#ffffff;
+  --f-display:"Bowlby One SC","Arial Black",Impact,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"Courier Prime","Courier New",ui-monospace,monospace;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  color-scheme:light;
+}
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:880px;margin:0 auto;display:grid;gap:18px}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:.01em}
+
+/* flip card */
+.flip{perspective:2200px}
+.inner{display:grid;grid-template-columns:minmax(0,1fr);transform-style:preserve-3d}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0;position:relative;
+  border:1.5px solid var(--ink);border-radius:3px;padding:20px clamp(14px,4vw,28px) 24px;display:grid;gap:16px;align-content:start}
+.front{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);align-self:start}
+.back{background:var(--back);transform:rotateY(180deg);align-self:start}
+.flip.short .front{visibility:hidden;max-height:0;padding-block:0;border-width:0;overflow:hidden}
+.flip.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion: no-preference){.inner{transition:transform .7s cubic-bezier(.3,.1,.2,1)}}
+
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:3px double var(--ink);padding-bottom:10px}
+.masthead h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:.95}
+.masthead h1 span{color:var(--carbon)}
+.no{font-family:var(--f-num);color:var(--carbon);font-size:1rem;text-align:right;line-height:1.3}
+.no .when{font-size:.82rem;color:var(--ink-soft);white-space:nowrap}
+.front .masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;padding-right:30px}
+.front .masthead h1{min-width:0;font-size:clamp(1.5rem,6.8vw,3.6rem);align-self:end}
+@media (max-width:520px){.front .no{font-size:.72rem;line-height:1.35}.no .when{font-size:.68rem}.no .when span{display:block}.no .when .dot{display:none}}
+
+.lede{max-width:62ch;margin:0;color:var(--ink-soft)}
+.label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink-soft)}
+.field{display:grid;gap:6px;min-width:0}
+input[type=text],input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper-2);border:1.5px solid var(--ink);border-radius:2px;padding:7px 9px;width:100%;min-width:0;box-sizing:border-box}
+input.money{font-family:var(--f-num);font-size:clamp(2rem,9vw,3rem);font-weight:700;padding:6px 12px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--carbon)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:var(--paper);border:0;border-radius:2px;padding:10px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:active{filter:brightness(1.15)}
+
+/* the check */
+.s1grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px 28px;align-items:start}
+@media (max-width:640px){.s1grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ink);background:var(--paper-2);color:var(--ink);border-radius:999px;padding:5px 13px;font-family:var(--f-num);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--carbon);border-color:var(--carbon);color:var(--paper-2)}
+.tally{font-family:var(--f-num);display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums;background:var(--paper-2);border:1.5px dashed var(--ink-soft);padding:12px 14px}
+.tally .big{font-size:1.4rem;font-weight:700;border-top:3px double var(--ink);padding-top:6px}
+.nav{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;align-items:center;border-top:1.5px solid var(--ink);padding-top:14px}
+.err{color:var(--carbon);font-size:.85rem;margin:0}
+
+/* the table */
+.h2row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2{font-size:1.5rem}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ticket{background:var(--paper-2);border:1.5px solid var(--ink);border-top:6px solid var(--carbon);padding:12px 14px 14px;display:grid;gap:10px;min-width:0}
+.tname{display:flex;gap:8px;align-items:center}
+.tname input{font-family:var(--f-hand);font-size:1.6rem;color:var(--pencil);border:0;border-bottom:1.5px dashed var(--ink-soft);background:transparent;padding:0 2px}
+.x{background:none;border:1.5px solid var(--ink-soft);color:var(--ink-soft);width:30px;height:30px;flex:none;border-radius:50%;line-height:1}
+.f{display:grid;gap:3px}
+.f .top{display:flex;justify-content:space-between;gap:8px}
+.f .val{font-family:var(--f-num);font-size:.85rem;color:var(--carbon);text-align:right}
+.f select{padding:5px 7px}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:36px;height:32px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:2px;font-weight:700}
+.stepper output{font-family:var(--f-num);font-weight:700;min-width:2ch;text-align:center}
+.splitbox{background:var(--paper-2);border:1.5px solid var(--ink);padding:14px clamp(12px,3vw,20px);display:grid;gap:10px}
+.tape{font-family:var(--f-num);display:grid}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--ink-soft)}
+.line .who{font-family:var(--f-hand);font-size:1.5rem;color:var(--pencil);line-height:1.1;overflow-wrap:anywhere}
+.line .amt{font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums;text-align:right}
+.line .bar{grid-column:1/-1;height:8px;background:var(--carbon-soft);position:relative}
+.line .bar i{position:absolute;inset:0 auto 0 0;background:var(--carbon)}
+.line .why{grid-column:1/-1;font-size:.78rem;color:var(--ink-soft)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.sum .big{font-size:1.4rem;font-weight:700;border-top:3px double var(--ink);padding-top:6px}
+.stamp{font-family:var(--f-display);color:var(--carbon);border:3px solid var(--carbon);display:inline-block;padding:2px 10px;transform:rotate(-4deg);font-size:1rem;opacity:.85}
+.example{font-size:.78rem;color:var(--ink-soft);font-style:italic;margin:0}
+.toast{font-size:.85rem;color:var(--carbon)}
+.foot{font-size:.82rem;color:var(--ink-soft);max-width:65ch;margin:0}
+.pay{display:grid;justify-items:end;gap:8px}
+.payrow{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.payapp{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper-2);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
+.payapp .mono{width:24px;height:24px;border-radius:50%;background:var(--carbon);color:var(--paper-2);display:grid;place-items:center;font-family:var(--f-num);font-weight:700;font-size:.85rem}
+.payweb{font-size:.82rem;color:var(--carbon)}
+@media (prefers-reduced-motion: no-preference){.line .bar i{transition:width .35s ease}}
+.shareimg{display:grid;gap:8px;justify-items:start}
+.shareimg img{width:100%;max-width:420px;border:1.5px solid var(--ink);-webkit-touch-callout:default}
+
+/* page curl */
+.curl{--c:42px;position:absolute;top:-1.5px;right:-1.5px;width:var(--c);height:var(--c);border:0;padding:0;z-index:3;touch-action:none;
+  background:linear-gradient(to bottom left,var(--ground) 50%,transparent 50%)}
+.curl span{position:absolute;inset:0;filter:drop-shadow(-2px 3px 3px rgba(20,40,120,.28));pointer-events:none}
+.curl span::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,0 100%,100% 100%);
+  background:linear-gradient(to top right,var(--carbon-soft) 0%,#fff 65%,#eef2fc 100%)}
+.back .masthead{padding-left:30px}
+.back .curl{right:auto;left:-1.5px;background:linear-gradient(to bottom right,var(--ground) 50%,transparent 50%)}
+.back .curl span{filter:drop-shadow(2px 3px 3px rgba(20,40,120,.28))}
+.back .curl span::before{clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(to top left,var(--carbon-soft) 0%,#fff 65%,#eef2fc 100%)}
+.curl:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){.curl:not(.drag){transition:width .25s ease,height .25s ease}}
+
+/* receipt */
+.rrow{display:flex;gap:8px;flex-wrap:wrap}
+.rbtn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:8px 14px}
+.rbtn svg{width:18px;height:18px}
+.rprev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;border:1.5px dashed var(--ink-soft);padding:10px;background:var(--paper-2)}
+.rprev img{width:96px;height:128px;object-fit:cover;border:1px solid var(--ink-soft);display:block}
+.rprev.zoom{grid-template-columns:1fr}
+.rprev.zoom img{width:100%;height:auto}
+.rinfo{display:grid;gap:8px;min-width:0}
+.rinfo p{margin:0}
+.ritems{margin:0;padding:0;list-style:none;font-family:var(--f-num);font-size:.82rem;max-height:170px;overflow:auto}
+.ritems li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--rule)}
+.ritems li span:first-child{overflow-wrap:anywhere}
+.rinfo .btn{justify-self:start;padding:6px 12px;font-size:.85rem}
+
+/* back */
+.back .masthead h1{font-size:clamp(1.8rem,6vw,2.6rem);color:var(--ink-soft)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 26px}
+.rulehead{font-family:var(--f-display);font-size:1.1rem;margin:0;font-weight:400}
+.about{border-top:3px double var(--ink);padding-top:14px;display:grid;gap:8px}
+.about p{margin:0;max-width:65ch;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<div class="flip" id="flip">
+<div class="inner">
+
+  <!-- FRONT -->
+  <section class="face front" id="front" aria-label="Guest check">
+    <button class="curl" id="toBack" aria-label="Turn the corner over to see the house rules"><span></span></button>
+    <div class="masthead">
+      <h1>Share It <span>Fair</span></h1>
+      <div class="no">GUEST CHECK<br>Nº <span id="checkno">0417</span><br><time id="stamptime" class="when"></time></div>
+    </div>
+
+    <div style="display:grid;gap:18px">
+      <p class="lede">An even split flattens the fact that we don’t all start from the same place. Set your baseline rules as a group and come to a more equitable way to share with your friends.</p>
+      <div class="s1grid">
+        <div style="display:grid;gap:18px;min-width:0">
+          <div class="field"><span class="label">Receipt</span>
+            <div class="rrow">
+              <label class="btn ghost rbtn"><input type="file" id="rcam" accept="image/*" capture="environment" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan receipt</label>
+              <label class="btn ghost rbtn"><input type="file" id="rpick" accept="image/*" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Add a photo</label>
+            </div>
+            <div class="rprev" id="rprev" hidden>
+              <img id="rimg" alt="Receipt photo (tap to enlarge)">
+              <div class="rinfo"><p id="rstatus" class="toast" role="status"></p><ul id="ritems" class="ritems"></ul><button class="btn ghost" id="rremove">Remove photo</button></div>
+            </div>
+          </div>
+          <label class="field"><span class="label">Check total</span><input id="bill" class="money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <div class="field"><span class="label">Tip</span>
+            <div class="chips" id="chips"></div>
+            <input id="tip" type="range" min="0" max="35" step="1" aria-label="Tip percent">
+          </div>
+          <label class="field"><span class="label">What's it for</span><input id="occasion" type="text" placeholder="Dinner, rent, the cabin…"></label>
+        </div>
+        <div class="tally" id="tally" aria-live="polite"></div>
+      </div>
+      <p class="err" id="err1"></p>
+    </div>
+
+    <div style="display:grid;gap:18px;border-top:3px double var(--ink);padding-top:16px">
+      <div class="h2row">
+        <h2>The table</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="add">+ Add a friend</button>
+          <button class="btn ghost" id="clear">Clear the table</button>
+        </div>
+      </div>
+      <p class="example" id="exnote">These four are made-up examples. Rename them or clear the table.</p>
+      <div class="tickets" id="tickets"></div>
+
+      <div class="splitbox">
+        <div class="h2row"><h2>The split</h2><span class="stamp" id="stamp">FAIR</span></div>
+        <div class="tape" id="tape"></div>
+        <div class="sum" id="sum"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn" id="share"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>Share the split</button>
+          <span class="toast" id="toast" role="status"></span>
+        </div>
+        <div id="shareimg" class="shareimg" hidden><img id="shareimgsrc" alt="Picture of the split"><button class="btn ghost" id="shareclose">Done</button></div>
+        <textarea id="copybox" readonly hidden style="width:100%;box-sizing:border-box;font-family:var(--f-num);background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)"></textarea>
+      </div>
+      <div class="nav">
+        <div class="pay" aria-label="Settle up">
+          <span class="label">Settle up</span>
+          <div class="payrow">
+            <a class="payapp" data-apps="venmo://" href="https://venmo.com/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">V</span>Venmo</a>
+            <a class="payapp" data-apps="cashme:// squarecash://" href="https://cash.app/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">$</span>Cash App</a>
+            <a class="payapp" data-apps="paypal://" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">P</span>PayPal</a>
+          </div>
+          <a class="payweb" id="payweb" target="_blank" rel="noopener" hidden></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK -->
+  <section class="face back" id="backface" aria-label="House rules" inert>
+    <button class="curl" id="toFront" aria-label="Turn the corner to go back to the check"><span></span></button>
+    <div class="masthead"><h1>House Rules</h1></div>
+    <h3 class="rulehead">What counts the most</h3>
+    <div class="rules" id="rules"></div>
+    <h3 class="rulehead">How steep the split is</h3>
+    <div class="rules">
+      <label class="field"><span class="label">Progressivity <span id="progv" style="color:var(--carbon)"></span></span>
+        <input id="prog" type="range" min="0" max="3" step="0.1"></label>
+      <label class="field"><span class="label">Minimum share <span id="floorv" style="color:var(--carbon)"></span></span>
+        <input id="floor" type="range" min="0" max="25" step="1"></label>
+    </div>
+    <p class="foot">Progressivity 0 is an ordinary even split. At 1, shares track each person's score directly; above that, the top of the table carries more. The minimum share keeps everyone with some skin in the game. Set it to 0% and the people with the least may owe nothing.</p>
+    <div><button class="btn ghost" id="defaults">Restore the default rules</button></div>
+    <div class="about">
+      <h3 class="rulehead">About Share It Fair</h3>
+      <p>Share It Fair is social commentary in the shape of a bill splitter. It asks what a fair split looks like when we don’t all start from the same place. The factors and weights are a starting point for a conversation at the table, not a verdict on anyone, so change them together on this side of the check.</p>
+      <p>Everything you enter stays on this phone. There are no accounts, no tracking and no servers, and receipt photos are read on the phone itself.</p>
+    </div>
+  </section>
+
+</div>
+</div>
+</div>
+
+<script>
+/* ---------- native bridge (Capacitor). In a plain browser these are all absent and the page falls back. ---------- */
+const CAP=window.Capacitor;
+const NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+const PL=NATIVE?CAP.Plugins:{};
+const KEY='fairshare-v2';
+
+const FACTORS=[
+  {key:'income',name:'Annual income',type:'select',w:3,opts:[
+    ['Poor a.f.',0],['Working class',.18],['Middle class',.4],['Dirty rich',.65],['Filthy rich',.85],['Rich rich',1]]},
+  {key:'gen',name:'Generational wealth',type:'select',w:3,opts:[
+    ['Sends money home',0],['Nothing coming',.15],['A little help sometimes',.4],['A real cushion',.7],['Trust fund',1]]},
+  {key:'white',name:'Whiteness',type:'range',w:2,fmt:v=>v+' / 10',lab:v=>['Not at all','','','Sometimes passes','','Depends on the room','','','Pretty white','','Mayflower'][v]},
+  {key:'dep',name:'Dependents',type:'step',w:2,fmt:v=>v===0?'None':v+(v>=6?'+':''),val:v=>1-Math.min(v,6)/6},
+  {key:'debt',name:'Debt load',type:'select',w:2,opts:[
+    ['Drowning',0],['Student loans forever',.25],['Manageable',.55],['Just the mortgage',.8],['Debt free',1]]},
+  {key:'house',name:'Housing',type:'select',w:2,opts:[
+    ['Couch / precarious',0],['Renting, rent-burdened',.2],['Renting, fine',.4],['Owns a home',.75],['Owns several',1]]},
+  {key:'ate',name:'What they ordered',type:'select',w:1,opts:[
+    ['Water and bread',0],['An app',.25],['An entrée',.5],['Entrée and drinks',.75],['The steak and the wine',1]]}
+];
+const DEFAULT_RULES={prog:1.2,floor:6,weights:Object.fromEntries(FACTORS.map(f=>[f.key,f.w]))};
+const EXAMPLE={bill:'184.50',tip:20,occasion:'Friday dinner',...structuredClone(DEFAULT_RULES),
+  people:[
+    {name:'Rosa',income:1,gen:1,white:2,dep:2,debt:1,house:1,ate:3},
+    {name:'Theo',income:4,gen:4,white:9,dep:0,debt:4,house:3,ate:4},
+    {name:'Priya',income:2,gen:2,white:1,dep:1,debt:2,house:2,ate:2},
+    {name:'Jun',income:0,gen:0,white:3,dep:0,debt:0,house:0,ate:1}
+  ],example:true};
+const TIPS=[0,15,18,20,25];
+let S=null;
+const $=id=>document.getElementById(id);
+const money=n=>'$'+(isFinite(n)?n:0).toFixed(2);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Saving: localStorage, mirrored to native Preferences because iOS can clear web storage. */
+let prefTimer=null;
+function save(){
+  let json='';try{json=JSON.stringify(S);localStorage.setItem(KEY,json)}catch(e){}
+  if(NATIVE&&PL.Preferences){clearTimeout(prefTimer);prefTimer=setTimeout(()=>{
+    try{const copy={...S};if(copy.receipt)copy.receipt={...copy.receipt,img:null};PL.Preferences.set({key:KEY,value:JSON.stringify(copy)})}catch(e){}
+  },600)}
+}
+async function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(!raw&&NATIVE&&PL.Preferences){try{raw=(await PL.Preferences.get({key:KEY})).value}catch(e){}}
+  let s=null;try{s=JSON.parse(raw)}catch(e){}
+  if(!s||!s.people)s=structuredClone(EXAMPLE);
+  if(s.receipt&&!s.receipt.img)s.receipt=null;
+  return s;
+}
+
+function factorValue(f,p){const v=p[f.key];if(f.type==='select')return f.opts[v][1];if(f.type==='range')return v/10;return f.val(v)}
+function score(p){let num=0,den=0;FACTORS.forEach(f=>{const w=+S.weights[f.key];num+=w*factorValue(f,p);den+=w});return den?num/den:.5}
+function split(){
+  const total=(+S.bill||0)*(1+S.tip/100), n=S.people.length;
+  if(!n)return {total,shares:[]};
+  const raw=S.people.map(p=>Math.pow(score(p)+0.05,S.prog));
+  const floor=Math.min(S.floor/100,1/n), pool=total*(1-floor*n), rs=raw.reduce((a,b)=>a+b,0)||1;
+  let shares=raw.map(r=>Math.round((total*floor+pool*r/rs)*100)/100);
+  const diff=Math.round((total-shares.reduce((a,b)=>a+b,0))*100)/100;
+  const i=shares.indexOf(Math.max(...shares));shares[i]=Math.round((shares[i]+diff)*100)/100;
+  return {total,shares};
+}
+
+/* flip */
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flip(toBack){
+  $('flip').classList.toggle('flipped',toBack);
+  $('front').inert=toBack;$('backface').inert=!toBack;
+  if(NATIVE&&PL.Haptics){try{PL.Haptics.impact({style:'LIGHT'})}catch(e){}}
+  clearTimeout(flip.t);
+  if(toBack){flip.t=setTimeout(()=>{$('flip').classList.add('short')},reduced()?0:720)}
+  else{$('flip').classList.remove('short')}
+  setTimeout(()=>{(toBack?$('toFront'):$('toBack')).focus({preventScroll:true})},350);
+  window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});
+}
+
+function renderTally(){
+  const bill=+S.bill||0, tip=bill*S.tip/100;
+  $('tally').innerHTML=`<span>Check</span><span>${money(bill)}</span><span>Tip (${S.tip}%)</span><span>${money(tip)}</span><span class="big">To split</span><span class="big">${money(bill+tip)}</span>`;
+  $('chips').innerHTML=TIPS.map(t=>`<button class="chip" data-tip="${t}" aria-pressed="${t===S.tip}">${t}%</button>`).join('');
+}
+const rangeText=(f,v)=>f.fmt(v)+(f.lab(v)?' · '+f.lab(v):'');
+function renderTickets(){
+  const box=$('tickets');box.innerHTML='';
+  S.people.forEach((p,i)=>{
+    const t=document.createElement('div');t.className='ticket';
+    let h=`<div class="tname"><input type="text" id="name-${i}" aria-label="Name" value="${esc(p.name)}"><button class="x" data-del="${i}" aria-label="Remove ${esc(p.name)}">×</button></div>`;
+    FACTORS.forEach(f=>{
+      const id=`${f.key}-${i}`;
+      if(f.type==='select'){
+        h+=`<label class="f"><span class="top"><span class="label">${f.name}</span></span><select id="${id}" data-i="${i}" data-k="${f.key}">${f.opts.map((o,j)=>`<option value="${j}"${j==p[f.key]?' selected':''}>${o[0]}</option>`).join('')}</select></label>`;
+      }else if(f.type==='range'){
+        h+=`<label class="f"><span class="top"><span class="label">${f.name}</span><span class="val" id="${id}-v">${rangeText(f,p[f.key])}</span></span><input type="range" id="${id}" min="0" max="10" step="1" value="${p[f.key]}" data-i="${i}" data-k="${f.key}"></label>`;
+      }else{
+        h+=`<div class="f"><span class="top"><span class="label">${f.name}</span></span><div class="stepper"><button data-step="-1" data-i="${i}" aria-label="Fewer dependents">−</button><output id="${id}">${f.fmt(p[f.key])}</output><button data-step="1" data-i="${i}" aria-label="More dependents">+</button></div></div>`;
+      }
+    });
+    t.innerHTML=h;box.appendChild(t);
+  });
+  $('exnote').hidden=!S.example;
+}
+function renderRules(){
+  $('rules').innerHTML=FACTORS.map(f=>`<label class="f"><span class="top"><span class="label">${f.name}</span><span class="val" id="w-${f.key}-v">×${S.weights[f.key]}</span></span><input type="range" id="w-${f.key}" min="0" max="5" step="1" value="${S.weights[f.key]}" data-w="${f.key}"></label>`).join('');
+  $('prog').value=S.prog;$('floor').value=S.floor;
+}
+function renderSplit(){
+  const {total,shares}=split(), n=S.people.length, even=n?total/n:0, max=Math.max(...shares,0.01);
+  $('tape').innerHTML=S.people.map((p,i)=>{
+    const d=shares[i]-even, rel=Math.abs(d)<0.005?'same as an even split':(d>0?`${money(d)} more than even`:`${money(-d)} less than even`);
+    return `<div class="line"><span class="who">${esc(p.name||'Friend')}</span><span class="amt">${money(shares[i])}</span><span class="bar"><i style="width:${(shares[i]/max*100).toFixed(1)}%"></i></span><span class="why">Score ${(score(p)*100).toFixed(0)} · ${rel}</span></div>`;
+  }).join('')||'<p class="foot">Add someone to the table to see the split.</p>';
+  const bill=+S.bill||0;
+  $('sum').innerHTML=`<span>Check</span><span>${money(bill)}</span><span>Tip (${S.tip}%)</span><span>${money(bill*S.tip/100)}</span><span class="big">Total</span><span class="big">${money(total)}</span><span class="foot">Even split</span><span class="foot">${money(even)} each</span>`;
+  $('stamp').textContent=S.prog==0?'EVEN':'FAIR';
+  $('progv').textContent=(+S.prog).toFixed(1);$('floorv').textContent=S.floor+'%';
+  save();queueShare();
+}
+const cents=v=>{const n=parseFloat(v);return isFinite(n)&&String(v).trim()!==''?n.toFixed(2):v};
+function syncTop(){$('bill').value=cents(S.bill??'');$('tip').value=S.tip;$('occasion').value=S.occasion||''}
+
+/* ---------- share the split as a picture of the check ---------- */
+var shareBlob=null,shareTimer=null;
+function queueShare(){clearTimeout(shareTimer);shareBlob=null;shareTimer=setTimeout(()=>{drawSplit().then(b=>{shareBlob=b}).catch(()=>{})},400)}
+async function drawSplit(){
+  try{await document.fonts.ready}catch(e){}
+  const {total,shares}=split(),n=S.people.length,W=1080,P=80;
+  const occ=(S.occasion||'').trim(),H=P+170+(occ?64:0)+n*150+240+20+P;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim();
+  const ink=v('--ink'),soft=v('--ink-soft'),car=v('--carbon'),carS=v('--carbon-soft'),rule=v('--rule'),pen=v('--pencil');
+  const fit=(t,max)=>{t=String(t);if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  x.fillStyle=rule;for(let yy=P+40;yy<H-40;yy+=48)x.fillRect(40,yy,W-80,2);
+  x.strokeStyle=ink;x.lineWidth=4;x.strokeRect(40,40,W-80,H-80);
+  let y=P+80;x.textBaseline='alphabetic';
+  // right block first, so the title can be sized to the room that is left
+  x.textAlign='right';x.font='400 28px "Courier Prime",monospace';
+  const no='GUEST CHECK Nº '+$('checkno').textContent, when=$('stamptime').textContent.replace('·',' · ').replace(/\s+/g,' ').trim();
+  const rw=Math.max(x.measureText(no).width,x.measureText(when).width);
+  x.fillStyle=car;x.fillText(no,W-P,y-40);x.fillStyle=soft;x.fillText(when,W-P,y);
+  let fs=70;x.textAlign='left';
+  const t1='SHARE IT ',t2='FAIR',room=W-2*P-rw-30;
+  for(;fs>36;fs-=2){x.font=`400 ${fs}px "Bowlby One SC","Arial Black",sans-serif`;if(x.measureText(t1+t2).width<=room)break}
+  x.fillStyle=ink;x.fillText(t1,P,y);const fw=x.measureText(t1).width;x.fillStyle=car;x.fillText(t2,P+fw,y);
+  y+=36;x.fillStyle=ink;x.fillRect(P,y,W-2*P,4);x.fillRect(P,y+10,W-2*P,4);y+=54;
+  if(occ){x.textAlign='left';x.font='500 36px "IBM Plex Sans",sans-serif';x.fillStyle=soft;x.fillText(fit(occ,W-2*P),P,y+20);y+=64}
+  const max=Math.max(...shares,0.01);
+  S.people.forEach((p,i)=>{
+    y+=70;x.textAlign='right';x.font='700 50px "Courier Prime",monospace';x.fillStyle=ink;x.fillText(money(shares[i]),W-P,y);
+    const aw=x.measureText(money(shares[i])).width;
+    x.textAlign='left';x.font='600 64px Caveat,cursive';x.fillStyle=pen;x.fillText(fit(p.name||'Friend',W-2*P-aw-30),P,y);
+    y+=26;x.fillStyle=carS;x.fillRect(P,y,W-2*P,16);x.fillStyle=car;x.fillRect(P,y,(W-2*P)*shares[i]/max,16);y+=54;
+  });
+  y+=30;const bill=+S.bill||0;x.font='400 34px "Courier Prime",monospace';x.fillStyle=ink;
+  const row=(a,b)=>{x.textAlign='left';x.fillText(a,W/2,y);x.textAlign='right';x.fillText(b,W-P,y)};
+  row('Check',money(bill));y+=50;row('Tip ('+S.tip+'%)',money(bill*S.tip/100));y+=26;
+  x.fillRect(W/2,y,W/2-P,4);x.fillRect(W/2,y+10,W/2-P,4);y+=70;x.font='700 50px "Courier Prime",monospace';row('Total',money(total));
+  x.save();x.translate(P+120,y-70);x.rotate(-0.08);x.globalAlpha=.85;x.strokeStyle=car;x.lineWidth=6;
+  x.font='400 54px "Bowlby One SC","Arial Black",sans-serif';const st=S.prog==0?'EVEN':'FAIR',sw=x.measureText(st).width;
+  x.strokeRect(-sw/2-22,-50,sw+44,72);x.fillStyle=car;x.textAlign='center';x.fillText(st,0,8);x.restore();
+  y+=70;x.textAlign='center';x.font='400 26px "IBM Plex Sans",sans-serif';x.fillStyle=soft;x.fillText('Split with Share It Fair',W/2,y);
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'));
+}
+const blobToBase64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)});
+async function shareSplit(txt){
+  const t=$('toast');
+  let blob=shareBlob;
+  if(!blob){t.textContent='Making the picture…';try{blob=await drawSplit()}catch(e){blob=null}}
+  if(NATIVE&&PL.Share&&PL.Filesystem&&blob){
+    try{
+      const w=await PL.Filesystem.writeFile({path:'share-it-fair-split.png',data:await blobToBase64(blob),directory:'CACHE'});
+      t.textContent='';
+      await PL.Share.share({files:[w.uri],dialogTitle:'Share the split'});
+      return;
+    }catch(e){if(/cancel/i.test(String(e&&e.message||e))){t.textContent='';return}}
+  }
+  const file=blob?new File([blob],'share-it-fair-split.png',{type:'image/png'}):null;
+  try{
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Share It Fair'});t.textContent='';return}
+    if(!file&&navigator.share){await navigator.share({title:'Share It Fair',text:txt});t.textContent='';return}
+  }catch(e){if(e&&e.name==='AbortError'){t.textContent='';return}}
+  if(file){$('shareimgsrc').src=URL.createObjectURL(blob);$('shareimg').hidden=false;t.textContent='Press and hold the picture to text it or save it.';return}
+  const box=$('copybox');box.value=txt;box.rows=S.people.length+2;box.hidden=false;box.select();t.textContent='Copy the text below and paste it in the group chat.';
+}
+
+/* ---------- settle up: open the payment app if it's installed, otherwise its website ---------- */
+async function openPay(a){
+  const w=$('payweb');w.hidden=true;
+  const schemes=(a.dataset.apps||'').split(/\s+/).filter(Boolean);
+  if(NATIVE&&PL.AppLauncher){
+    for(const s of schemes){try{if((await PL.AppLauncher.canOpenUrl({url:s})).value){await PL.AppLauncher.openUrl({url:s});return}}catch(e){}}
+    try{await PL.AppLauncher.openUrl({url:a.href});return}catch(e){}
+  }
+  // browser: try the app, offer the website if nothing happened
+  let left=false;const gone=()=>{left=true};
+  document.addEventListener('visibilitychange',gone,{once:true});window.addEventListener('pagehide',gone,{once:true});window.addEventListener('blur',gone,{once:true});
+  try{if(schemes[0])window.location.href=schemes[0]}catch(e){}
+  setTimeout(()=>{if(!left&&!document.hidden){w.href=a.href;w.textContent='Didn’t open the '+a.textContent.trim()+' app? Use the website';w.hidden=false}},1500);
+}
+
+/* ---------- receipt: read on the phone with Apple's Vision text reader ---------- */
+function shrink(file,max,q){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);res({url:c.toDataURL('image/jpeg',q)})};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))};img.src=url})}
+function renderReceipt(){
+  const r=S.receipt;$('rprev').hidden=!r;if(!r)return;
+  $('rimg').src=r.img;$('rstatus').textContent=r.status||'';
+  const ul=$('ritems');ul.innerHTML='';
+  (r.items||[]).forEach(it=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+    a.textContent=it.name;b.textContent=money(+it.price);li.append(a,b);ul.appendChild(li)});
+}
+const MONEY_RE=/(-?)\$?\s?(\d{1,3}(?:[,.\s]\d{3})*|\d+)[.,](\d{2})(?!\d)/g;
+function amountIn(s){let m,last=null;MONEY_RE.lastIndex=0;while((m=MONEY_RE.exec(s)))last=m;if(!last)return null;
+  const v=parseFloat(last[2].replace(/[,.\s]/g,'')+'.'+last[3]);return {value:last[1]?-v:v,index:last.index}}
+/* Vision gives separate boxes for the label and the price on one printed line; join boxes that share a line. */
+function toRows(lines){
+  const ls=lines.map(l=>({...l,cy:l.y+l.h/2})).sort((a,b)=>a.cy-b.cy),rows=[];
+  for(const l of ls){const r=rows[rows.length-1];
+    if(r&&Math.abs(l.cy-r.cy)<Math.max(l.h,r.h)*0.55){r.parts.push(l);r.cy=(r.cy*(r.parts.length-1)+l.cy)/r.parts.length;r.h=Math.max(r.h,l.h)}
+    else rows.push({cy:l.cy,h:l.h,parts:[l]})}
+  return rows.map(r=>r.parts.sort((a,b)=>a.x-b.x).map(p=>p.text).join('  '));
+}
+function parseReceipt(lines){
+  const rows=toRows(lines),out={merchant:'',items:[],subtotal:null,tax:null,tip:null,total:null};
+  const totals=[];let firstSum=rows.length;
+  rows.forEach((row,i)=>{
+    const low=row.toLowerCase(),amt=amountIn(row)||(rows[i+1]&&!/[a-z]{3}/i.test(rows[i+1])?amountIn(rows[i+1]):null);
+    if(/suggest|tip guide|% *=|\d+ ?% *\$/.test(low))return;
+    if(/sub\s*-?\s*total|food\s*total|net\s*total/.test(low)){if(amt){out.subtotal=amt.value;firstSum=Math.min(firstSum,i)}return}
+    if(/\b(sales\s*)?tax\b|\bhst\b|\bgst\b|\bvat\b/.test(low)&&!/total/.test(low)){if(amt){out.tax=(out.tax||0)+amt.value;firstSum=Math.min(firstSum,i)}return}
+    if(/\btip\b|gratuity|service charge/.test(low)){if(amt&&amt.value>0)out.tip=amt.value;firstSum=Math.min(firstSum,i);return}
+    if(/\btotal\b|amount due|balance due|total due|\bamount\b/.test(low)&&!/saving|discount|items?\b/.test(low)){if(amt){totals.push(amt.value);firstSum=Math.min(firstSum,i)}return}
+  });
+  if(totals.length)out.total=Math.max(...totals);
+  const skip=/change|cash|visa|master|amex|card|debit|credit|auth|approv|balance|tender|discount|coupon|server|table|guest|check|order|tel|phone|www|thank/i;
+  for(let i=0;i<firstSum&&out.items.length<40;i++){
+    const row=rows[i],amt=amountIn(row);if(!amt||amt.value<=0||skip.test(row))continue;
+    let name=row.slice(0,amt.index).replace(/^\s*\d+\s*[x@]?\s+/i,'').replace(/[\s.$]+$/,'').trim();
+    if(/[a-z]{2}/i.test(name))out.items.push({name:name.slice(0,60),price:amt.value});
+  }
+  const top=rows.slice(0,4).find(r=>/[a-z]{3}/i.test(r)&&!amountIn(r)&&!/\d{3}[-.\s]\d{3}|receipt|welcome|www|@/i.test(r));
+  if(top)out.merchant=top.replace(/\s{2,}/g,' ').trim().slice(0,60);
+  if(out.subtotal===null&&out.total===null&&out.items.length)out.subtotal=out.items.reduce((a,b)=>a+b.price,0);
+  return out;
+}
+async function onReceipt(file){
+  if(!file)return;
+  let big,thumb;
+  try{big=(await shrink(file,2000,.85)).url;thumb=(await shrink(file,700,.6)).url}
+  catch(e){S.receipt=null;$('err1').textContent="That photo couldn't be opened. Try another.";renderReceipt();return}
+  const canRead=NATIVE&&PL.ReceiptReader;
+  S.receipt={img:thumb,items:[],status:canRead?'Reading the receipt…':'Photo attached. Type the total from it below.'};
+  renderReceipt();save();
+  if(!canRead)return;
+  try{
+    const res=await PL.ReceiptReader.read({image:big});
+    const r=parseReceipt(res&&res.lines||[]);
+    const {subtotal:sub,tax,tip,total:tot}=r;
+    let pre=null;
+    if(tot!==null&&tip)pre=tot-tip;else if(sub!==null)pre=sub+(tax||0);else if(tot!==null)pre=tot;
+    if(sub!==null&&tot!==null&&!tip&&tot-sub-(tax||0)>0.01&&tot>sub)pre=sub+(tax||0); // total already has a tip in it
+    S.receipt.items=r.items;
+    if(pre!==null&&pre>0){
+      S.bill=pre.toFixed(2);$('bill').value=S.bill;$('err1').textContent='';
+      const tipIn=tip||(sub!==null&&tot!==null&&tot-pre>0.01?tot-pre:0);
+      if(tipIn&&pre>0){S.tip=Math.max(0,Math.min(35,Math.round(tipIn/pre*100)));$('tip').value=S.tip}
+      if(!S.occasion&&r.merchant){S.occasion=r.merchant;$('occasion').value=S.occasion}
+      S.receipt.status='Filled in '+money(pre)+(tax?' (with '+money(tax)+' tax)':'')+(tipIn?' and the '+money(tipIn)+' tip on the receipt':'')+'. Double-check it against the photo.';
+    }else S.receipt.status="Couldn't find a total. Type it from the photo below.";
+    renderReceipt();renderTally();renderSplit();
+  }catch(err){
+    S.receipt.status="Couldn't read this photo. Type the total from it below.";
+    renderReceipt();save();
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{
+  const t=e.target;if(!S)return;
+  if(t.id==='bill'){S.bill=t.value;$('err1').textContent='';renderTally()}
+  else if(t.id==='tip'){S.tip=+t.value;renderTally()}
+  else if(t.id==='occasion')S.occasion=t.value;
+  else if(t.id==='prog')S.prog=+t.value;
+  else if(t.id==='floor')S.floor=+t.value;
+  else if(t.dataset.w){S.weights[t.dataset.w]=+t.value;$('w-'+t.dataset.w+'-v').textContent='×'+t.value}
+  else if(t.id.startsWith('name-')){S.people[+t.id.slice(5)].name=t.value}
+  else if(t.dataset.k){const p=S.people[+t.dataset.i];p[t.dataset.k]=+t.value;
+    if(t.type==='range'){const f=FACTORS.find(f=>f.key===t.dataset.k);$(t.id+'-v').textContent=rangeText(f,p[f.key])}}
+  else return;
+  renderSplit();
+});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.payapp');if(a){e.preventDefault();openPay(a);return}
+  const w=e.target.closest('a.payweb');if(w&&NATIVE&&PL.AppLauncher){e.preventDefault();PL.AppLauncher.openUrl({url:w.href});return}
+  const b=e.target.closest('button');if(!b||!S)return;
+  if(b.classList.contains('curl')&&b.dataset.skip){delete b.dataset.skip;return}
+  if(b.dataset.tip!==undefined){S.tip=+b.dataset.tip;$('tip').value=S.tip;renderTally();renderSplit()}
+  else if(b.dataset.del!==undefined){S.people.splice(+b.dataset.del,1);renderTickets();renderSplit()}
+  else if(b.dataset.step){const p=S.people[+b.dataset.i];p.dep=Math.max(0,Math.min(6,p.dep+ +b.dataset.step));$('dep-'+b.dataset.i).textContent=FACTORS[3].fmt(p.dep);renderSplit()}
+  else if(b.id==='toBack')flip(true);
+  else if(b.id==='toFront')flip(false);
+  else if(b.id==='defaults'){Object.assign(S,structuredClone(DEFAULT_RULES));renderRules();renderSplit()}
+  else if(b.id==='add'){S.people.push({name:'Friend '+(S.people.length+1),income:2,gen:1,white:5,dep:0,debt:2,house:2,ate:2});renderTickets();renderSplit();
+    const last=$('name-'+(S.people.length-1));if(last){last.focus();last.select()}}
+  else if(b.id==='clear'){S.people=[];S.example=false;renderTickets();renderSplit()}
+  else if(b.id==='share'){
+    const {total,shares}=split();
+    const txt=`Share It Fair${S.occasion?' · '+S.occasion:''}\nTotal ${money(total)} (incl. ${S.tip}% tip)\n`+S.people.map((p,i)=>`${p.name}: ${money(shares[i])}`).join('\n');
+    shareSplit(txt);
+  }
+  else if(b.id==='shareclose'){$('shareimg').hidden=true;$('toast').textContent=''}
+  else if(b.id==='rremove'){S.receipt=null;$('rprev').classList.remove('zoom');renderReceipt();save()}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='rcam'||t.id==='rpick'){onReceipt(t.files&&t.files[0]);t.value=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('flip').classList.contains('flipped'))flip(false)});
+$('bill').addEventListener('blur',()=>{if(!S)return;const v=cents($('bill').value);if(v!==$('bill').value){$('bill').value=v;S.bill=v;save()}});
+$('rimg').addEventListener('click',()=>$('rprev').classList.toggle('zoom'));
+
+/* drag the corner across the page to turn it */
+document.querySelectorAll('.curl').forEach(c=>{
+  let sx=0,sy=0,d=0,on=false;
+  c.addEventListener('pointerdown',e=>{on=true;d=0;sx=e.clientX;sy=e.clientY;c.classList.add('drag');try{c.setPointerCapture(e.pointerId)}catch(_){}});
+  c.addEventListener('pointermove',e=>{if(!on)return;d=Math.max(0,(c.id==='toFront'?e.clientX-sx:sx-e.clientX),e.clientY-sy);c.style.setProperty('--c',Math.min(42+d,180)+'px')});
+  const end=()=>{if(!on)return;on=false;c.classList.remove('drag');c.style.removeProperty('--c');
+    if(d>45){c.dataset.skip='1';setTimeout(()=>delete c.dataset.skip,400);flip(c.id==='toBack')}
+    else if(d>6){c.dataset.skip='1';setTimeout(()=>delete c.dataset.skip,400)}};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+});
+
+function tickTime(){const d=new Date(),el=$('stamptime');el.dateTime=d.toISOString();
+  el.innerHTML='<span>'+d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+'</span><span class="dot"> · </span><span>'+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})+'</span>';}
+
+/* ---------- start ---------- */
+(async()=>{
+  S=await load();
+  $('checkno').textContent=String(Math.floor(1000+Math.random()*8999));
+  tickTime();setInterval(tickTime,15000);
+  syncTop();renderTally();renderTickets();renderRules();renderReceipt();renderSplit();
+})();
+</script>
+</body>
+</html>
