@@ -9,7 +9,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: #3f86e0;
+  background: #cfe0f2;
   color: var(--ink);
   font: 400 17px/1.55 'Inter Tight', system-ui, -apple-system, sans-serif;
   display: flex;
@@ -30,7 +30,7 @@ main {
   max-width: 38rem;
   margin: 14vh 0 10vh;
   padding: 2.75rem 2.25rem 2rem;
-  background: rgba(0, 255, 140, 0.65);
+  background: rgba(0, 255, 140, 0.5);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   --mute: #0f3b2c;
