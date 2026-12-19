@@ -30,11 +30,11 @@ main {
   max-width: 38rem;
   margin: 14vh 0 10vh;
   padding: 2.75rem 2.25rem 2rem;
-  background: rgba(0, 255, 140, 0.5);
+  background: rgba(236, 236, 238, 0.78);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
-  --mute: #0f3b2c;
-  --rule: rgba(0, 40, 30, .28);
+  --mute: #44464d;
+  --rule: rgba(20, 22, 30, .2);
   box-shadow: 0 1px 0 rgba(22,22,26,.06), 0 18px 40px -18px rgba(22,40,70,.35);
   animation: bob 9s ease-in-out infinite;
 }
