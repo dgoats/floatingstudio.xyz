@@ -73,3 +73,6 @@ footer {
   color: var(--mute);
 }
 .home { text-decoration: none; }
+.logo { margin: 0 0 2rem; line-height: 0; }
+.logo img { display: block; width: 100%; height: auto; }
+.logo.small img { max-width: 16rem; }
