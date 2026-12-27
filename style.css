@@ -64,7 +64,7 @@ li strong {
   display: block;
   font: 500 1.3rem/1.25 'Inter Tight', system-ui, sans-serif;
   letter-spacing: -0.01em;
-  margin-bottom: .2rem;
+  margin-bottom: .55rem;
 }
 li span { display: block; color: var(--mute); font-size: 0.95rem; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
