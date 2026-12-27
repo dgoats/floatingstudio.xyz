@@ -30,19 +30,3 @@
   font-weight: 500;
   src: url(inter-tight-latin-ext-500-normal.woff2) format("woff2");
 }
-/* inter-tight-latin-700-normal */
-@font-face {
-  font-family: 'Inter Tight';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(inter-tight-latin-700-normal.woff2) format("woff2");
-}
-/* inter-tight-latin-ext-700-normal */
-@font-face {
-  font-family: 'Inter Tight';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(inter-tight-latin-ext-700-normal.woff2) format("woff2");
-}
