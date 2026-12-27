@@ -30,10 +30,10 @@ main {
   max-width: 38rem;
   margin: 14vh 0 10vh;
   padding: 2.75rem 2.25rem 2rem;
-  background: rgba(236, 236, 238, 0.78);
+  background: rgba(236, 236, 238, 0.62);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
-  --mute: #44464d;
+  --mute: #34363d;
   --rule: rgba(20, 22, 30, .2);
   box-shadow: 0 1px 0 rgba(22,22,26,.06), 0 18px 40px -18px rgba(22,40,70,.35);
   animation: bob 9s ease-in-out infinite;
@@ -45,7 +45,7 @@ main {
 @media (prefers-reduced-motion: reduce) { main { animation: none; } }
 @media (max-width: 30rem) { main { margin-top: 8vh; padding: 2rem 1.4rem 1.5rem; } }
 h1 {
-  font: 400 clamp(2.8rem, 11vw, 4.2rem)/1 'Instrument Serif', Georgia, serif;
+  font: 500 clamp(2.2rem, 9vw, 3.4rem)/1 'Inter Tight', system-ui, sans-serif;
   letter-spacing: -0.01em;
   margin: 0 0 1.25rem;
 }
@@ -62,7 +62,9 @@ ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule);
 li { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 li strong {
   display: block;
-  font: 400 1.6rem/1.15 'Instrument Serif', Georgia, serif;
+  font: 500 1.3rem/1.25 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  margin-bottom: .2rem;
 }
 li span { display: block; color: var(--mute); font-size: 0.95rem; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
