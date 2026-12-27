@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://minorislands.work/">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="water" aria-hidden="true"></canvas>
@@ -38,8 +38,20 @@
   <h2 id="contact">Contact</h2>
   <p>For press, support and anything else: <a href="mailto:inquiries@minorislands.work">inquiries@minorislands.work</a></p>
 
-  <footer>&copy; 2026 Minor Islands</footer>
+  <footer>&copy; 2026 Minor Islands &middot; <button type="button" class="link" popovertarget="credits">Credits</button></footer>
 </main>
+<div id="credits" popover role="dialog" aria-labelledby="credits-title">
+  <button type="button" class="close" popovertarget="credits" popovertargetaction="hide" aria-label="Close credits">&times;</button>
+  <h2 id="credits-title">Credits</h2>
+  <p>Minor Islands is the studio of <a href="https://dylangauthier.info/" target="_blank" rel="noopener">Dylan Gauthier</a>.</p>
+  <h2>Type</h2>
+  <p><b>Wordmark:</b> <a href="https://www.typography.com/fonts/gotham/overview" target="_blank" rel="noopener">Gotham</a> Medium by Hoefler &amp; Frere-Jones.</p>
+  <p><b>Project titles:</b> <a href="https://github.com/Instrument/instrument-serif" target="_blank" rel="noopener">Instrument Serif</a> by Instrument.</p>
+  <p><b>Text:</b> <a href="https://github.com/rsms/inter-tight" target="_blank" rel="noopener">Inter Tight</a> by Rasmus Andersson.</p>
+  <p>Instrument Serif and Inter Tight are used under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</p>
+  <h2>Water</h2>
+  <p>Halftone animation adapted from <a href="https://www.shadertoy.com/view/MdlXz8" target="_blank" rel="noopener">Tileable Water Caustic</a> by Dave Hoskins, after joltz0r.</p>
+</div>
 <script src="water.js" defer></script>
 </body>
 </html>

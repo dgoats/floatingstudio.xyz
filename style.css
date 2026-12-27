@@ -76,3 +76,48 @@ footer {
 .logo { margin: 0 0 2rem; line-height: 0; }
 .logo img { display: block; width: 100%; height: auto; }
 .logo.small img { max-width: 16rem; }
+.link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: .5rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.link:hover { text-decoration-thickness: 2px; }
+#credits:not(:popover-open) { display: none; }
+#credits {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(26rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1.75rem 1.75rem 1.25rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .95rem;
+  box-shadow: 0 24px 60px -16px rgba(22, 40, 70, .55);
+}
+#credits::backdrop { background: rgba(16, 28, 52, .35); }
+#credits h2 { margin: 1.75rem 0 .6rem; }
+#credits h2:first-of-type { margin-top: .35rem; }
+#credits p { margin: 0 0 .6rem; }
+#credits b { font-weight: 500; }
+#credits .close {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 1.6rem/1 'Inter Tight', system-ui, sans-serif;
+  cursor: pointer;
+}
