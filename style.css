@@ -62,10 +62,12 @@ ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule);
 li { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
 li strong {
   display: block;
-  font: 500 1.3rem/1.25 'Inter Tight', system-ui, sans-serif;
+  font: 700 1.3rem/1.25 'Inter Tight', system-ui, sans-serif;
   letter-spacing: -0.01em;
   margin-bottom: .55rem;
 }
+li strong a { text-decoration: none; }
+li strong a:hover, li strong a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
 li span { display: block; color: var(--mute); font-size: 0.95rem; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
